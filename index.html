@@ -1,0 +1,622 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bus Pass Management System</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+/* Dashboard */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.stat h3 {
+    font-size: 28px;
+    margin: 8px;
+    color: #172554;
+}
+
+/* Form and search */
+
+.form-box, .table-box, .search-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+h2 {
+    color: #172554;
+    margin-top: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    margin-top: 8px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: 2px solid #93c5fd;
+}
+
+button {
+    border: none;
+    padding: 11px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    margin: 3px;
+    font-size: 13px;
+}
+
+.add-btn {
+    background: #2563eb;
+    margin-top: 20px;
+    padding: 14px 25px;
+    font-size: 15px;
+}
+
+.search-input {
+    padding: 16px;
+    font-size: 16px;
+    border: 2px solid #2563eb;
+}
+
+/* Table */
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #eff6ff;
+}
+
+.status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.process {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.done {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.received {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.process-btn {
+    background: #d97706;
+}
+
+.done-btn {
+    background: #16a34a;
+}
+
+.received-btn {
+    background: #2563eb;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.no-result {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+
+@media(max-width: 750px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 450px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BUS PASS MANAGEMENT SYSTEM</h1>
+    <p>Computer Center - Application Tracking</p>
+</header>
+
+<div class="container">
+
+    <!-- Dashboard -->
+
+    <div class="stats">
+
+        <div class="stat">
+            <h3 id="total">0</h3>
+            Total Applications
+        </div>
+
+        <div class="stat">
+            <h3 id="pending">0</h3>
+            In Process
+        </div>
+
+        <div class="stat">
+            <h3 id="completed">0</h3>
+            Done
+        </div>
+
+        <div class="stat">
+            <h3 id="receivedCount">0</h3>
+            Received
+        </div>
+
+    </div>
+
+    <!-- Add Customer -->
+
+    <div class="form-box">
+
+        <h2>Enter Customer Details</h2>
+
+        <form id="customerForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Customer Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter customer name"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label>Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter 10 digit phone number"
+                        pattern="[0-9]{10}"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label>Aadhaar Last 4 Digits Only</label>
+                    <input
+                        type="text"
+                        id="aadhaar"
+                        placeholder="Enter last 4 digits"
+                        maxlength="4"
+                        pattern="[0-9]{4}"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit" class="add-btn">
+                + Add Application
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- COMMON SEARCH BAR -->
+
+    <div class="search-box">
+
+        <h2>Search Customer Application</h2>
+
+        <p>Search using Name, Phone Number, Aadhaar Reference or Application ID.</p>
+
+        <input
+            type="text"
+            id="search"
+            class="search-input"
+            placeholder="Enter customer name / phone / Aadhaar..."
+            oninput="displayCustomers()"
+        >
+
+    </div>
+
+    <!-- Customer List -->
+
+    <div class="table-box">
+
+        <h2>All Customer Applications</h2>
+
+        <div class="table-scroll">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Application ID</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Aadhaar Ref.</th>
+                        <th>Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="customerList"></tbody>
+
+            </table>
+
+        </div>
+
+        <div id="noResult" class="no-result" style="display:none">
+            No customer application found.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// Load saved applications
+
+let customers = JSON.parse(
+    localStorage.getItem("busCustomers") || "[]"
+);
+
+
+// Save applications
+
+function saveData() {
+
+    localStorage.setItem(
+        "busCustomers",
+        JSON.stringify(customers)
+    );
+
+}
+
+
+// Add new customer
+
+document.getElementById("customerForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const customer = {
+
+        id: "BUS" + Date.now(),
+
+        name: document.getElementById("name")
+            .value.trim(),
+
+        phone: document.getElementById("phone")
+            .value.trim(),
+
+        aadhaar: document.getElementById("aadhaar")
+            .value.trim(),
+
+        status: "In Process"
+
+    };
+
+    // Prevent duplicate phone and Aadhaar reference
+
+    const duplicate = customers.some(c =>
+        c.phone === customer.phone &&
+        c.aadhaar === customer.aadhaar
+    );
+
+    if (duplicate) {
+        alert("This application may already exist!");
+        return;
+    }
+
+    customers.unshift(customer);
+
+    saveData();
+
+    displayCustomers();
+
+    this.reset();
+
+    alert("Application added successfully!");
+
+});
+
+
+// Update status
+
+function updateStatus(id, status) {
+
+    customers = customers.map(customer => {
+
+        if (customer.id === id) {
+
+            customer.status = status;
+
+        }
+
+        return customer;
+
+    });
+
+    saveData();
+
+    displayCustomers();
+
+}
+
+
+// Delete application
+
+function deleteCustomer(id) {
+
+    if (confirm("Are you sure you want to delete this application?")) {
+
+        customers = customers.filter(c => c.id !== id);
+
+        saveData();
+
+        displayCustomers();
+
+    }
+
+}
+
+
+// COMMON SEARCH AND DISPLAY FUNCTION
+
+function displayCustomers() {
+
+    const search = document
+        .getElementById("search")
+        .value.toLowerCase().trim();
+
+    const list = document.getElementById("customerList");
+
+    const noResult = document.getElementById("noResult");
+
+    list.innerHTML = "";
+
+    // Search by name, phone, Aadhaar reference or ID
+
+    const filtered = customers.filter(c =>
+
+        c.name.toLowerCase().includes(search) ||
+
+        c.phone.includes(search) ||
+
+        c.aadhaar.includes(search) ||
+
+        c.id.toLowerCase().includes(search)
+
+    );
+
+
+    // Display matching customers
+
+    filtered.forEach(c => {
+
+        const row = document.createElement("tr");
+
+        // Application ID
+
+        const idCell = document.createElement("td");
+        idCell.textContent = c.id;
+        row.appendChild(idCell);
+
+        // Customer Name
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = c.name;
+        row.appendChild(nameCell);
+
+        // Phone
+
+        const phoneCell = document.createElement("td");
+        phoneCell.textContent = c.phone;
+        row.appendChild(phoneCell);
+
+        // Aadhaar reference
+
+        const aadhaarCell = document.createElement("td");
+        aadhaarCell.textContent = "XXXX XXXX " + c.aadhaar;
+        row.appendChild(aadhaarCell);
+
+        // Status
+
+        const statusCell = document.createElement("td");
+
+        const badge = document.createElement("span");
+
+        badge.className = "status " +
+            (c.status === "Done" ? "done" :
+            c.status === "Received" ? "received" :
+            "process");
+
+        badge.textContent = c.status;
+
+        statusCell.appendChild(badge);
+
+        row.appendChild(statusCell);
+
+        // Action buttons
+
+        const actions = document.createElement("td");
+
+        const processBtn = document.createElement("button");
+        processBtn.textContent = "In Process";
+        processBtn.className = "process-btn";
+        processBtn.onclick = () =>
+            updateStatus(c.id, "In Process");
+
+        const doneBtn = document.createElement("button");
+        doneBtn.textContent = "Done";
+        doneBtn.className = "done-btn";
+        doneBtn.onclick = () =>
+            updateStatus(c.id, "Done");
+
+        const receivedBtn = document.createElement("button");
+        receivedBtn.textContent = "Received";
+        receivedBtn.className = "received-btn";
+
+        receivedBtn.disabled = c.status !== "Done";
+
+        receivedBtn.onclick = () =>
+            updateStatus(c.id, "Received");
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.className = "delete-btn";
+        deleteBtn.onclick = () =>
+            deleteCustomer(c.id);
+
+        actions.append(
+            processBtn,
+            doneBtn,
+            receivedBtn,
+            deleteBtn
+        );
+
+        row.appendChild(actions);
+
+        list.appendChild(row);
+
+    });
+
+
+    // Show no result message
+
+    noResult.style.display =
+        filtered.length === 0 ? "block" : "none";
+
+
+    // Update dashboard counts
+
+    document.getElementById("total").textContent =
+        customers.length;
+
+    document.getElementById("pending").textContent =
+        customers.filter(c =>
+            c.status === "In Process"
+        ).length;
+
+    document.getElementById("completed").textContent =
+        customers.filter(c =>
+            c.status === "Done"
+        ).length;
+
+    document.getElementById("receivedCount").textContent =
+        customers.filter(c =>
+            c.status === "Received"
+        ).length;
+
+}
+
+
+// Load applications when website opens
+
+displayCustomers();
+
+</script>
+
+</body>
+</html>
